@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import { Co2HeaderReading } from '../components/Co2HeaderReading'
 import { HumidityHeaderReading } from '../components/HumidityHeaderReading'
+import { Pm25HeaderReading } from '../components/Pm25HeaderReading'
 import { TemperatureHeaderReading } from '../components/TemperatureHeaderReading'
 import {
   createNumericReading,
@@ -16,6 +17,7 @@ import { ConvectionRibbons } from './ConvectionRibbons'
 import { HumidityHeatmap } from './HumidityHeatmap'
 import { IsothermStrata } from './IsothermStrata'
 import { PolarCrown } from './PolarCrown'
+import { Pm25IcoSphere } from './Pm25IcoSphere'
 import { RidgelineField } from './RidgelineField'
 import { SurfaceField } from './SurfaceField'
 import { TemperatureLines } from './TemperatureLines'
@@ -99,8 +101,10 @@ export const VISUALIZATIONS: VizDefinition[] = [
     titleEn: 'Particulates',
     seed: 442,
     component: IsothermStrata,
+    graph: Pm25IcoSphere,
+    headerReading: Pm25HeaderReading,
     readMetric: createNumericReading({
-      unit: ' μg/m³',
+      unit: ' µg/m3',
       domain: [2, 35],
       decimals: 1,
       deltaScale: 1.2,
