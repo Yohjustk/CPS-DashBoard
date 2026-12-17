@@ -7,6 +7,8 @@ import {
 
 export function Panel({ viz }: { viz: VizDefinition }) {
   const titleId = `panel-title-${viz.id}`
+  const Graph = viz.graph
+  const HeaderReading = viz.headerReading
 
   return (
     <section className="panel" aria-labelledby={titleId}>
@@ -24,7 +26,9 @@ export function Panel({ viz }: { viz: VizDefinition }) {
           <span className="panel-title__pipe" aria-hidden="true" />
           <span className="panel-title__en">{viz.titleEn}</span>
         </h2>
-        {PLACEHOLDER_CHARTS_VISIBLE ? (
+        {HeaderReading ? (
+          <HeaderReading />
+        ) : PLACEHOLDER_CHARTS_VISIBLE ? (
           <span className="panel-kind">
             <span className="panel-kind__index">{viz.index}</span>
             <span className="panel-kind__slash">/</span>
@@ -33,7 +37,13 @@ export function Panel({ viz }: { viz: VizDefinition }) {
         ) : null}
       </header>
 
-      {PLACEHOLDER_CHARTS_VISIBLE ? <PanelChart viz={viz} /> : null}
+      {Graph ? (
+        <div className="panel-viz panel-viz--graph">
+          <Graph />
+        </div>
+      ) : PLACEHOLDER_CHARTS_VISIBLE ? (
+        <PanelChart viz={viz} />
+      ) : null}
     </section>
   )
 }

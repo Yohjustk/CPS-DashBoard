@@ -47,3 +47,13 @@ export function formatDateShort(parts: ClockParts): string {
 export function formatTime(parts: ClockParts): string {
   return `${pad2(parts.hours)}:${pad2(parts.minutes)}:${pad2(parts.seconds)}`
 }
+
+export function jstDayFraction(date: Date): number {
+  const jst = new Date(date.getTime() + JST_OFFSET_MS)
+  const seconds =
+    jst.getUTCHours() * 3600 +
+    jst.getUTCMinutes() * 60 +
+    jst.getUTCSeconds() +
+    jst.getUTCMilliseconds() / 1000
+  return seconds / 86400
+}

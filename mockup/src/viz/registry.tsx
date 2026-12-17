@@ -1,4 +1,6 @@
 import type { ComponentType } from 'react'
+import { HumidityHeaderReading } from '../components/HumidityHeaderReading'
+import { TemperatureHeaderReading } from '../components/TemperatureHeaderReading'
 import {
   createNumericReading,
   lightingReading,
@@ -9,10 +11,12 @@ import {
 import type { TemperatureModel } from '../model/temperature'
 import { ColumnField } from './ColumnField'
 import { ConvectionRibbons } from './ConvectionRibbons'
+import { HumidityHeatmap } from './HumidityHeatmap'
 import { IsothermStrata } from './IsothermStrata'
 import { PolarCrown } from './PolarCrown'
 import { RidgelineField } from './RidgelineField'
 import { SurfaceField } from './SurfaceField'
+import { TemperatureLines } from './TemperatureLines'
 import { ThermalPointCloud } from './ThermalPointCloud'
 import { ThermalSphere } from './ThermalSphere'
 import { VoxelVolume } from './VoxelVolume'
@@ -32,6 +36,8 @@ export type VizDefinition = {
   seed: number
   periodic?: boolean
   component: ComponentType<VizProps>
+  graph?: ComponentType
+  headerReading?: ComponentType
   readMetric: MetricReader
 }
 
@@ -44,6 +50,8 @@ export const VISUALIZATIONS: VizDefinition[] = [
     titleEn: 'Temperature',
     seed: 101,
     component: SurfaceField,
+    graph: TemperatureLines,
+    headerReading: TemperatureHeaderReading,
     readMetric: temperatureReading,
   },
   {
@@ -54,6 +62,8 @@ export const VISUALIZATIONS: VizDefinition[] = [
     titleEn: 'Humidity',
     seed: 214,
     component: ColumnField,
+    graph: HumidityHeatmap,
+    headerReading: HumidityHeaderReading,
     readMetric: createNumericReading({
       unit: '%',
       domain: [35, 70],
