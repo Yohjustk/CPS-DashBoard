@@ -10,6 +10,10 @@ import {
   sampleSeriesAtFraction,
 } from '../model/temperatureSeries'
 import { jstDayFraction } from '../model/time'
+import {
+  DASHBOARD_DATE_LABEL_OFFSETS,
+  DASHBOARD_DATE_LABEL_STEP_DAYS,
+} from '../model/dateWindow'
 import { segmentsToGeometry, useBufferGeometry } from './geometry'
 import { SceneShell } from './SceneShell'
 
@@ -25,7 +29,7 @@ const TEMP_AXIS_MIN = 18
 const TEMP_AXIS_MAX = 34
 const REVEAL_MS = 2200
 const TIME_TICKS = [0, 6, 12, 18, 24]
-const DAY_TICK_STEP = 4
+const DAY_TICK_STEP = DASHBOARD_DATE_LABEL_STEP_DAYS
 const TEMP_TICK_COUNT = 5
 const GRID_SHADE = 0.1
 const AXIS_SHADE = 0.26
@@ -570,11 +574,7 @@ export function TemperatureLines() {
       jstNow.getUTCMonth(),
       jstNow.getUTCDate(),
     )
-    for (
-      let dayOffset = DAY_TICK_STEP;
-      dayOffset <= DAYS_BACK;
-      dayOffset += DAY_TICK_STEP
-    ) {
+    for (const dayOffset of DASHBOARD_DATE_LABEL_OFFSETS) {
       const date = new Date(todayUtcMidnight - dayOffset * 86400000)
       const month = String(date.getUTCMonth() + 1).padStart(2, '0')
       const day = String(date.getUTCDate()).padStart(2, '0')

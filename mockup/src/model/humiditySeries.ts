@@ -1,8 +1,13 @@
 import { jstParts } from './time'
+import {
+  DASHBOARD_DATE_LABEL_OFFSETS,
+  DASHBOARD_DATE_LABEL_STEP_DAYS,
+  DASHBOARD_DAY_COUNT,
+} from './dateWindow'
 
 const DAY_MS = 86400000
 
-export const HUMIDITY_DAYS = 14
+export const HUMIDITY_DAYS = DASHBOARD_DAY_COUNT
 export const HUMIDITY_HOURS = 24
 export const HUMIDITY_MIN_PERCENT = 30
 export const HUMIDITY_MAX_PERCENT = 80
@@ -174,22 +179,23 @@ export function buildHumidityBands(
     }
   }
 
-  const rawDates: number[] = []
-  for (let dayColumn = 0; dayColumn < dayCount; dayColumn += 1) {
-    const date = new Date(startMs + dayColumn * DAY_MS)
-    const weekday = (date.getUTCDay() + 6) % 7
-    if (dayColumn === 0 || weekday === 0) rawDates.push(dayColumn)
-  }
+  const rawDates = DASHBOARD_DATE_LABEL_OFFSETS.map(
+    (dayOffset) => dayCount - 1 - dayOffset,
+  )
+    .filter((dayColumn) => dayColumn >= 0 && dayColumn < dayCount)
+    .sort((a, b) => a - b)
   const dateLabels: HumidityDateLabel[] = rawDates.map((startIndex, index) => {
     const date = new Date(startMs + startIndex * DAY_MS)
     const month = String(date.getUTCMonth() + 1).padStart(2, '0')
     const day = String(date.getUTCDate()).padStart(2, '0')
     const nextStart =
-      index < rawDates.length - 1 ? rawDates[index + 1] : dayCount
+      index < rawDates.length - 1
+        ? rawDates[index + 1]
+        : Math.min(dayCount, startIndex + DASHBOARD_DATE_LABEL_STEP_DAYS)
     return {
       label: `${month}/${day}`,
       startIndex,
-      span: nextStart - startIndex,
+      span: Math.max(1, nextStart - startIndex),
     }
   })
 

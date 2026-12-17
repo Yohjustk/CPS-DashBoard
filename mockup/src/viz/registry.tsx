@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import { Co2HeaderReading } from '../components/Co2HeaderReading'
 import { HumidityHeaderReading } from '../components/HumidityHeaderReading'
 import { Pm25HeaderReading } from '../components/Pm25HeaderReading'
+import { PressureHeaderReading } from '../components/PressureHeaderReading'
 import { TemperatureHeaderReading } from '../components/TemperatureHeaderReading'
 import {
   createNumericReading,
@@ -18,6 +19,7 @@ import { HumidityHeatmap } from './HumidityHeatmap'
 import { IsothermStrata } from './IsothermStrata'
 import { PolarCrown } from './PolarCrown'
 import { Pm25IcoSphere } from './Pm25IcoSphere'
+import { PressureBars } from './PressureBars'
 import { RidgelineField } from './RidgelineField'
 import { SurfaceField } from './SurfaceField'
 import { TemperatureLines } from './TemperatureLines'
@@ -118,6 +120,8 @@ export const VISUALIZATIONS: VizDefinition[] = [
     titleEn: 'Pressure',
     seed: 557,
     component: RidgelineField,
+    graph: PressureBars,
+    headerReading: PressureHeaderReading,
     readMetric: createNumericReading({
       unit: ' hPa',
       domain: [995, 1025],

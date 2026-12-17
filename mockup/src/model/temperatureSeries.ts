@@ -1,3 +1,5 @@
+import { DASHBOARD_DAYS_BACK } from './dateWindow'
+
 function mulberry32(seed: number): () => number {
   let state = seed >>> 0
   return () => {
@@ -37,7 +39,7 @@ export type TemperatureSeries = {
   valuesByDay: Float32Array[]
 }
 
-export const TEMPERATURE_DAYS_BACK = 16
+export const TEMPERATURE_DAYS_BACK = DASHBOARD_DAYS_BACK
 export const TEMPERATURE_SAMPLES_PER_DAY = 289
 
 let cachedTemperatureSeries: TemperatureSeries | null = null
