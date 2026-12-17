@@ -904,6 +904,338 @@ img {
   border-radius: 0;
 }
 
+/* ------------------------------------------------------------------ */
+/* CO2 rings                                                          */
+/* ------------------------------------------------------------------ */
+
+.co2-rings {
+  --co2-danger: #ff3b30;
+  height: 100%;
+  padding: 0 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.co2-rings__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.co2-rings--debug .co2-rings__svg {
+  height: calc(100% - 36px);
+}
+
+.co2-axis__line,
+.co2-axis__tick {
+  stroke: rgba(255, 255, 255, 0.38);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.co2-axis__label {
+  font-family: var(--font-data);
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  fill: rgba(255, 255, 255, 0.62);
+  font-variant-numeric: tabular-nums;
+}
+
+.co2-axis__name {
+  font-family: var(--font-data);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: rgba(255, 255, 255, 0.5);
+}
+
+.co2-current__line {
+  stroke: rgba(255, 255, 255, 0.52);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.co2-current__dot {
+  fill: #ffffff;
+}
+
+.co2-ring {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.co2-ring--limit {
+  stroke: rgba(255, 255, 255, 0.7);
+  stroke-width: 1.15;
+}
+
+.co2-ring--warn {
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1.2;
+  stroke-dasharray: 0.4 4.6;
+  stroke-linecap: round;
+}
+
+.co2-dial-tick {
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.co2-disc {
+  stroke: none;
+}
+
+.co2-disc__center {
+  fill: #000000;
+}
+
+.co2-disc__value {
+  font-family: var(--font-data);
+  font-size: 30px;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  fill: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.co2-disc__unit {
+  font-family: var(--font-data);
+  font-size: 8.5px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  fill: rgba(255, 255, 255, 0.6);
+}
+
+.co2-top-marker {
+  fill: #000000;
+  stroke: #ffffff;
+  stroke-width: 1.3;
+  vector-effect: non-scaling-stroke;
+}
+
+.co2-rings.is-caution .co2-disc__center {
+  fill: #ffffff;
+}
+
+.co2-rings.is-caution .co2-disc__value {
+  fill: #000000;
+}
+
+.co2-rings.is-caution .co2-disc__unit {
+  fill: rgba(0, 0, 0, 0.7);
+}
+
+.co2-rings.is-danger .co2-ring--limit,
+.co2-rings.is-danger .co2-ring--warn,
+.co2-rings.is-danger .co2-dial-tick,
+.co2-rings.is-danger .co2-top-marker {
+  stroke: var(--co2-danger);
+}
+
+.co2-rings.is-danger .co2-dot {
+  fill: var(--co2-danger);
+}
+
+.co2-rings.is-danger .co2-disc__center {
+  fill: var(--co2-danger);
+}
+
+.co2-rings.is-danger .co2-disc__value {
+  fill: #000000;
+}
+
+.co2-rings.is-danger .co2-disc__unit {
+  fill: rgba(0, 0, 0, 0.72);
+}
+
+.co2-rings.is-danger .co2-circle-layer {
+  animation: co2-danger-layer-pulse 1.1s ease-in-out infinite;
+}
+
+.co2-rings.is-danger .co2-ring--limit {
+  animation: co2-danger-ring-pulse 1.1s ease-in-out infinite;
+}
+
+.co2-rings.is-danger .co2-ring--warn {
+  animation: co2-danger-dash 1.6s linear infinite;
+}
+
+.co2-rings.is-danger .co2-danger-spin,
+.co2-rings.is-danger .co2-danger-pattern,
+.co2-rings.is-danger .co2-danger-beat,
+.co2-rings.is-danger .co2-danger-marker {
+  transform-box: view-box;
+}
+
+.co2-rings.is-danger .co2-danger-spin {
+  animation: co2-danger-spin 7s linear infinite;
+}
+
+.co2-rings.is-danger .co2-danger-pattern {
+  animation: co2-danger-breathe 1.1s ease-in-out infinite;
+}
+
+.co2-rings.is-danger .co2-danger-beat {
+  animation: co2-danger-beat 1.1s ease-in-out infinite;
+}
+
+.co2-rings.is-danger .co2-danger-marker {
+  animation: co2-danger-marker-ping 1.3s ease-out infinite;
+}
+
+@keyframes co2-danger-layer-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes co2-danger-ring-pulse {
+  0%,
+  100% {
+    stroke-width: 1.15;
+  }
+  50% {
+    stroke-width: 2.4;
+  }
+}
+
+@keyframes co2-danger-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes co2-danger-dash {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+@keyframes co2-danger-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.82;
+  }
+}
+
+@keyframes co2-danger-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes co2-danger-marker-ping {
+  0% {
+    transform: scale(0.9);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0.28;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0.12;
+  }
+}
+
+.co2-debug {
+  flex: none;
+  width: 100%;
+  height: 36px;
+  padding: 2px 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-data);
+}
+
+.co2-debug__label {
+  flex: none;
+  font-size: 8.5px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+}
+
+.co2-debug__slider {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 14px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.co2-debug__slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.co2-debug__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  margin-top: -4px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.co2-debug__slider::-moz-range-track {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.co2-debug__slider::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.co2-debug__slider:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 3px;
+}
+
+.co2-debug__value {
+  flex: none;
+  min-width: 36px;
+  text-align: right;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.95);
+  font-variant-numeric: tabular-nums;
+}
+
 .panel-viz {
   position: absolute;
   inset: 52px 22px 42px 22px;
@@ -1121,5 +1453,15 @@ img {
   .humidity-band,
   .panel-kind {
     transition: none;
+  }
+
+  .co2-rings.is-danger .co2-circle-layer,
+  .co2-rings.is-danger .co2-ring--limit,
+  .co2-rings.is-danger .co2-ring--warn,
+  .co2-rings.is-danger .co2-danger-spin,
+  .co2-rings.is-danger .co2-danger-pattern,
+  .co2-rings.is-danger .co2-danger-beat,
+  .co2-rings.is-danger .co2-danger-marker {
+    animation: none;
   }
 }

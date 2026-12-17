@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react'
+import { Co2HeaderReading } from '../components/Co2HeaderReading'
 import { HumidityHeaderReading } from '../components/HumidityHeaderReading'
 import { TemperatureHeaderReading } from '../components/TemperatureHeaderReading'
 import {
@@ -9,6 +10,7 @@ import {
   type MetricReader,
 } from '../model/metrics'
 import type { TemperatureModel } from '../model/temperature'
+import { Co2Rings } from './Co2Rings'
 import { ColumnField } from './ColumnField'
 import { ConvectionRibbons } from './ConvectionRibbons'
 import { HumidityHeatmap } from './HumidityHeatmap'
@@ -80,6 +82,8 @@ export const VISUALIZATIONS: VizDefinition[] = [
     seed: 331,
     periodic: true,
     component: ThermalSphere,
+    graph: Co2Rings,
+    headerReading: Co2HeaderReading,
     readMetric: createNumericReading({
       unit: ' ppm',
       domain: [420, 1200],
