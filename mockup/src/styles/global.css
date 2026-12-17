@@ -10,10 +10,11 @@
   --line: rgba(255, 255, 255, 0.17);
   --line-strong: rgba(255, 255, 255, 0.28);
   --sidebar-w: 304px;
-  --font-ja: "Kozuka Gothic Pr6N", "Noto Sans JP", "Yu Gothic UI", "Hiragino Sans",
+  --font-ui: "Bahnschrift", "Noto Sans JP", "Yu Gothic UI", "Hiragino Sans",
     "Meiryo", sans-serif;
-  --font-data: "Bahnschrift", "DIN Alternate", "Noto Sans JP", sans-serif;
-  --font-mono: "Cascadia Mono", "Consolas", "Noto Sans JP", monospace;
+  --font-ja: var(--font-ui);
+  --font-data: var(--font-ui);
+  --font-mono: var(--font-ui);
 }
 
 *,

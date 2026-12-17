@@ -170,7 +170,7 @@ function getTipTagTexture(text: string, flipped: boolean): TipTagTexture {
   const paddingY = 6
   const paddingX = 12
   const pointDepth = 24
-  const font = `400 ${fontSize}px "Noto Sans JP", "Bahnschrift", sans-serif`
+  const font = `400 ${fontSize}px "Bahnschrift", "Noto Sans JP", sans-serif`
 
   const measureContext = document.createElement('canvas').getContext('2d')
   let measuredWidth = 0
