@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import { Co2HeaderReading } from '../components/Co2HeaderReading'
 import { HumidityHeaderReading } from '../components/HumidityHeaderReading'
 import { Pm25HeaderReading } from '../components/Pm25HeaderReading'
+import { OccupancyHeaderReading } from '../components/OccupancyHeaderReading'
 import { PressureHeaderReading } from '../components/PressureHeaderReading'
 import { TemperatureHeaderReading } from '../components/TemperatureHeaderReading'
 import {
@@ -17,6 +18,7 @@ import { ColumnField } from './ColumnField'
 import { ConvectionRibbons } from './ConvectionRibbons'
 import { HumidityHeatmap } from './HumidityHeatmap'
 import { IsothermStrata } from './IsothermStrata'
+import { OccupancySilhouettes } from './OccupancySilhouettes'
 import { PolarCrown } from './PolarCrown'
 import { Pm25IcoSphere } from './Pm25IcoSphere'
 import { PressureBars } from './PressureBars'
@@ -137,9 +139,11 @@ export const VISUALIZATIONS: VizDefinition[] = [
     titleEn: 'Occupancy',
     seed: 668,
     component: VoxelVolume,
+    graph: OccupancySilhouettes,
+    headerReading: OccupancyHeaderReading,
     readMetric: createNumericReading({
       unit: '人',
-      domain: [0, 14],
+      domain: [0, 15],
       decimals: 0,
       deltaScale: 1,
     }),
