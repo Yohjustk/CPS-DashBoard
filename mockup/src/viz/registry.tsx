@@ -5,6 +5,7 @@ import { Pm25HeaderReading } from '../components/Pm25HeaderReading'
 import { OccupancyHeaderReading } from '../components/OccupancyHeaderReading'
 import { PressureHeaderReading } from '../components/PressureHeaderReading'
 import { TemperatureHeaderReading } from '../components/TemperatureHeaderReading'
+import { TrashHeaderReading } from '../components/TrashHeaderReading'
 import {
   createNumericReading,
   lightingReading,
@@ -27,6 +28,7 @@ import { SurfaceField } from './SurfaceField'
 import { TemperatureLines } from './TemperatureLines'
 import { ThermalPointCloud } from './ThermalPointCloud'
 import { ThermalSphere } from './ThermalSphere'
+import { TrashBins } from './TrashBins'
 import { VoxelVolume } from './VoxelVolume'
 
 export const PLACEHOLDER_CHARTS_VISIBLE = false
@@ -157,6 +159,8 @@ export const VISUALIZATIONS: VizDefinition[] = [
     seed: 773,
     periodic: true,
     component: PolarCrown,
+    graph: TrashBins,
+    headerReading: TrashHeaderReading,
     readMetric: createNumericReading({
       unit: '%',
       domain: [0, 100],
