@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import { Co2HeaderReading } from '../components/Co2HeaderReading'
 import { HumidityHeaderReading } from '../components/HumidityHeaderReading'
 import { LightingHeaderReading } from '../components/LightingHeaderReading'
+import { MeetingHeaderReading } from '../components/MeetingHeaderReading'
 import { Pm25HeaderReading } from '../components/Pm25HeaderReading'
 import { OccupancyHeaderReading } from '../components/OccupancyHeaderReading'
 import { PressureHeaderReading } from '../components/PressureHeaderReading'
@@ -10,7 +11,7 @@ import { TrashHeaderReading } from '../components/TrashHeaderReading'
 import {
   createNumericReading,
   lightingReading,
-  staffPresenceReading,
+  meetingReading,
   temperatureReading,
   type MetricReader,
 } from '../model/metrics'
@@ -21,6 +22,7 @@ import { ConvectionRibbons } from './ConvectionRibbons'
 import { HumidityHeatmap } from './HumidityHeatmap'
 import { IsothermStrata } from './IsothermStrata'
 import { LightingRings } from './LightingRings'
+import { MeetingPlexus } from './MeetingPlexus'
 import { OccupancySilhouettes } from './OccupancySilhouettes'
 import { PolarCrown } from './PolarCrown'
 import { Pm25IcoSphere } from './Pm25IcoSphere'
@@ -183,13 +185,15 @@ export const VISUALIZATIONS: VizDefinition[] = [
     readMetric: lightingReading,
   },
   {
-    id: 'flow',
+    id: 'meeting',
     index: '09',
-    name: 'Convection flow',
-    titleJa: '事務員在室状況',
-    titleEn: 'Staff presence',
+    name: 'Meeting plexus',
+    titleJa: 'CPSLabミーティング開催状況',
+    titleEn: 'Meeting',
     seed: 995,
     component: ConvectionRibbons,
-    readMetric: staffPresenceReading,
+    graph: MeetingPlexus,
+    headerReading: MeetingHeaderReading,
+    readMetric: meetingReading,
   },
 ]

@@ -61,11 +61,11 @@ export function lightingReading(model: TemperatureModel): MetricReading {
   }
 }
 
-export function staffPresenceReading(model: TemperatureModel): MetricReading {
-  const staffIn = 1 + Math.round(model.normalized(0.42, 0.58) * 2)
+export function meetingReading(model: TemperatureModel): MetricReading {
+  const active = model.normalized(0.42, 0.58) > 0.5
   return {
-    now: staffIn > 0 ? 'Present' : 'Away',
-    detailLabel: 'staff',
-    detail: `${staffIn} / 3`,
+    now: active ? 'Active' : 'Idle',
+    detailLabel: 'status',
+    detail: active ? 'In session' : 'No meeting',
   }
 }

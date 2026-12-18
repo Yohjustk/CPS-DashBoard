@@ -45,7 +45,10 @@ const TEMPLATES: Template[] = [
     level: 'INFO',
     message: `light.zone-b      state=${unit(step, 8) > 0.25 ? 'on' : 'off'}`,
   }),
-  (step) => ({ level: 'INFO', message: `staff.office      in=${between(step, 9, 1, 3, 0)}/3` }),
+  (step) => ({
+    level: 'INFO',
+    message: `meeting.detect    state=${unit(step, 9) > 0.5 ? 'active' : 'idle'}`,
+  }),
   () => ({ level: 'INFO', message: 'scan.frame        refreshed' }),
   () => ({ level: 'OK', message: 'schedule.sync     ok' }),
   () => ({ level: 'OK', message: 'telemetry.flush   9/9 ok' }),

@@ -11,7 +11,7 @@ export function Panel({ viz }: { viz: VizDefinition }) {
   const HeaderReading = viz.headerReading
 
   return (
-    <section className="panel" aria-labelledby={titleId}>
+    <section className={`panel panel--${viz.id}`} aria-labelledby={titleId}>
       <span className="panel-reg panel-reg--tr" aria-hidden="true" />
       <span className="panel-reg panel-reg--bl" aria-hidden="true" />
       <span className="panel-reg panel-reg--br" aria-hidden="true" />
