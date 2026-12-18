@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import { Co2HeaderReading } from '../components/Co2HeaderReading'
 import { HumidityHeaderReading } from '../components/HumidityHeaderReading'
+import { LightingHeaderReading } from '../components/LightingHeaderReading'
 import { Pm25HeaderReading } from '../components/Pm25HeaderReading'
 import { OccupancyHeaderReading } from '../components/OccupancyHeaderReading'
 import { PressureHeaderReading } from '../components/PressureHeaderReading'
@@ -19,6 +20,7 @@ import { ColumnField } from './ColumnField'
 import { ConvectionRibbons } from './ConvectionRibbons'
 import { HumidityHeatmap } from './HumidityHeatmap'
 import { IsothermStrata } from './IsothermStrata'
+import { LightingRings } from './LightingRings'
 import { OccupancySilhouettes } from './OccupancySilhouettes'
 import { PolarCrown } from './PolarCrown'
 import { Pm25IcoSphere } from './Pm25IcoSphere'
@@ -176,6 +178,8 @@ export const VISUALIZATIONS: VizDefinition[] = [
     titleEn: 'Lighting',
     seed: 886,
     component: ThermalPointCloud,
+    graph: LightingRings,
+    headerReading: LightingHeaderReading,
     readMetric: lightingReading,
   },
   {
